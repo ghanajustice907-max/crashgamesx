@@ -5,11 +5,15 @@ const Datastore = require('@seald-io/nedb');
 const dbDir = path.join(__dirname, '..', 'database');
 fs.mkdirSync(dbDir, { recursive: true });
 
-const dbPath = path.join(dbDir, 'users.db');
+console.log('DB dir check:', {
+    dbDir,
+    exists: fs.existsSync(dbDir),
+    files: fs.readdirSync(dbDir)
+});
 
+const dbPath = path.join(dbDir, 'users.db');
 const db = new Datastore({ filename: dbPath, autoload: true });
 
-// Ensure unique index on phone number
 db.ensureIndex({ fieldName: 'phoneNumber', unique: true }, (err) => {
     if (err) console.error('Error setting unique phone index:', err);
 });
