@@ -1,9 +1,14 @@
 const express = require("express");
 const cors = require("cors");
+const fs = require("fs");
 const path = require("path");
 require("dotenv").config();
 
 const app = express();
+
+// Ensure DB directory exists before routes/models load datastores
+const dbDir = process.env.DB_DIR || "/tmp/crashgamesx-db";
+fs.mkdirSync(dbDir, { recursive: true });
 
 // Core middleware
 app.use(cors());
