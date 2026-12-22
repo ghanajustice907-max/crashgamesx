@@ -1,0 +1,53 @@
+{
+  "users": [
+    {
+      "_id": "USR_1794743645225",
+      "fullName": "JOSPHAT LANGAT",
+      "phoneNumber": "0727983553",
+      "password": "123456",
+      "role": "user",
+      "kycStatus": "VERIFIED",
+      "wallet": {
+        "realBalance": 500.0042783185527,
+        "demoBalance": 1000
+      },
+      "createdAt": "2026-11-15T11:54:05.231Z"
+    },
+    {
+      "_id": "USR_1796026273987",
+      "fullName": "josphat langat",
+      "phoneNumber": "0119400054",
+      "password": "123456",
+      "role": "user",
+      "kycStatus": "VERIFIED",
+      "wallet": {
+        "realBalance": 2300.4208620132354,
+        "demoBalance": 10000.471389839779
+      },
+      "createdAt": "2026-11-30T08:11:14.001Z"
+    },
+    {
+      "_id": "USR_1796816401382",
+      "fullName": "KAMAU",
+      "phoneNumber": "0727983554",
+      "password": "123456",
+      "role": "user",
+      "kycStatus": "VERIFIED",
+      "wallet": {
+        "realBalance": 50,
+        "demoBalance": 10000
+      },
+      "createdAt": "2026-12-09T11:40:01.382Z"
+    }
+  ],
+  "chats": {
+    "USR_1796816401382": [
+      {
+        "sender": "user",
+        "message": "hi",
+        "timestamp": "2026-12-09T11:54:41.867Z"
+      }
+    ]
+  },
+  "transactions": []
+}

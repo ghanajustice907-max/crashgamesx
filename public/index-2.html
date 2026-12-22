@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CrashGame -- Account Login & Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --bg-base: #0b0e14;
+            --bg-surface: #131924;
+            --bg-card: #1a2232;
+            --bg-input: #0e131d;
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --accent-glow: rgba(0, 242, 254, 0.35);
+            --text-main: #f8fafc;
+            --text-muted: #8492a6;
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --border-active: rgba(0, 242, 254, 0.5);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            touch-action: manipulation;
+        }
+        
+        html,
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+        
+        .main-wrapper {
+            flex: 1;
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .brand-logo-hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+        
+        .brand-logo-hero img {
+            height: 32px;
+            width: auto;
+            filter: drop-shadow(0 0 8px var(--accent-glow));
+        }
+        
+        .bonus-card {
+            width: 100%;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, rgba(26, 34, 50, 0.95), rgba(19, 25, 36, 0.98));
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            border-radius: 12px;
+            padding: 14px 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        .bonus-title {
+            font-size: 15px;
+            font-weight: 900;
+            color: var(--accent-cyan);
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 4px;
+        }
+        
+        .bonus-desc {
+            font-size: 12px;
+            color: #f1f5f9;
+            font-weight: 600;
+        }
+        
+        .form-card {
+            width: 100%;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 20px 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--bg-input);
+            border-radius: 8px;
+            padding: 4px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-glass);
+        }
+        
+        .auth-tab {
+            padding: 8px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            color: var(--text-muted);
+            border: none;
+            background: transparent;
+            transition: all 0.2s;
+        }
+        
+        .auth-tab.active {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: #050811;
+        }
+        
+        .form-header {
+            margin-bottom: 14px;
+        }
+        
+        .form-title {
+            font-size: 18px;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+        }
+        
+        .form-subtitle {
+            color: var(--text-muted);
+            font-size: 11px;
+            margin-top: 2px;
+        }
+        
+        .input-group {
+            margin-bottom: 12px;
+        }
+        
+        .input-group label {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        
+        .input-control {
+            width: 100%;
+            height: 38px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-glass);
+            border-radius: 8px;
+            padding: 0 10px;
+            color: #fff;
+            font-size: 12px;
+            outline: none;
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+        
+        .input-control:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 8px var(--accent-glow);
+        }
+        
+        .phone-row {
+            display: flex;
+            gap: 6px;
+            align-items: stretch;
+        }
+        
+        .dial-code {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 62px;
+            height: 38px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-active);
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            white-space: nowrap;
+            padding: 0 8px;
+        }
+        
+        .phone-row .input-control {
+            flex: 1;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        
+        .checkbox-group input {
+            accent-color: var(--accent-cyan);
+            width: 14px;
+            height: 14px;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            height: 42px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            border: none;
+            border-radius: 8px;
+            color: #050811;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px var(--accent-glow);
+            transition: transform 0.2s, filter 0.2s;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.1);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .page-footer {
+            width: 100%;
+            text-align: center;
+            padding: 16px;
+            font-size: 11px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-glass);
+            background: var(--bg-base);
+            margin-top: auto;
+        }
+        
+        #toast-container {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .toast {
+            background: var(--bg-card);
+            border: 1px solid var(--border-active);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            font-size: 12px;
+            animation: fadeIn 0.3s forwards;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-wrapper">
+        <div class="brand-logo-hero">
+            <img src="https://i.ibb.co/5WS8kMsY/4F05AFF4-AFC8-4B60-9F59-086D08FA8723.png" onerror="this.src='https://i.ibb.co/5WS8kMsY/4F05AFF4-AFC8-4B60-9F59-086D08FA8723.png'" alt="CrashGame"> CrashGame
+        </div>
+
+        <div class="bonus-card">
+            <div class="bonus-title">🎁 100% ACCURATE ROBOT AI SIGNALS 🎁</div>
+            <div class="bonus-desc">
+                🎰 Play Aviator 🚀 Get free accurate signals🎯 Betika🎯Odibet🎯Sportpesa🎯Mozzartbet
+            </div>
+        </div>
+
+        <div class="form-card">
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">LOG IN</button>
+                <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">REGISTER</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <div id="loginView">
+                <div class="form-header">
+                    <h2 class="form-title">📱 LOG IN</h2>
+                    <p class="form-subtitle">Enter your phone number and password</p>
+                </div>
+
+                <form onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <label>📞 Phone Number</label>
+                        <input type="tel" id="loginPhone" class="input-control" required placeholder="0712 345 678" inputmode="tel">
+                    </div>
+
+                    <div class="input-group">
+                        <label>🔐 Password</label>
+                        <input type="password" id="loginPassword" class="input-control" required placeholder="Enter your password">
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="remember" checked>
+                        <label for="remember">Remember phone number on this device</label>
+                    </div>
+
+                    <button type="submit" class="btn-submit">LOG IN</button>
+                </form>
+
+                <div style="text-align: center; font-size: 12px; margin-top: 14px; color: var(--text-muted);">
+                    Don't have an account? <a href="javascript:void(0)" onclick="switchAuthTab('register')" style="color: var(--accent-cyan); font-weight: 700; text-decoration: none;">Register Now</a>
+                </div>
+            </div>
+
+            <!-- REGISTER FORM -->
+            <div id="registerView" class="hidden">
+                <div class="form-header">
+                    <h2 class="form-title">📝 CREATE ACCOUNT</h2>
+                    <p class="form-subtitle">Register with your full name and phone number</p>
+                </div>
+
+                <form onsubmit="handleRegister(event)">
+                    <div class="input-group">
+                        <label>👤 Full Name</label>
+                        <input type="text" id="regName" class="input-control" required placeholder="e.g. John Kamau">
+                    </div>
+
+                    <div class="input-group">
+                        <label>🌍 Country</label>
+                        <select id="regCountry" class="input-control" required onchange="updateDialCode()">
+                            <option value="" disabled>Select your country</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>📞 Phone Number (7 - 10 digits)</label>
+                        <div class="phone-row">
+                            <div class="dial-code" id="dialCode">+--</div>
+                            <input type="tel" id="regPhone" class="input-control" required placeholder="712345678" inputmode="numeric" maxlength="10">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>🔐 Create Password</label>
+                        <input type="password" id="regPassword" class="input-control" required placeholder="Minimum 6 characters" minlength="6">
+                    </div>
+
+                    <div class="input-group">
+                        <label>🔐 Confirm Password</label>
+                        <input type="password" id="regConfirmPassword" class="input-control" required placeholder="Re-enter your password">
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" required checked>
+                        <label for="terms">I am 18+ and agree to Terms & Conditions</label>
+                    </div>
+
+                    <button type="submit" class="btn-submit">CREATE ACCOUNT</button>
+                </form>
+
+                <div style="text-align: center; font-size: 12px; margin-top: 14px; color: var(--text-muted);">
+                    Already have an account? <a href="javascript:void(0)" onclick="switchAuthTab('login')" style="color: var(--accent-cyan); font-weight: 700; text-decoration: none;">Log In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="page-footer">
+        &copy; 2026 CrashGame. All rights reserved. &bull;
+        <a href="admin/index.html" style="color: var(--text-muted); text-decoration: underline;">Admin Portal</a>
+    </footer>
+
+    <div id="toast-container"></div>
+
+    <script>
+        // [Country name, dial code]
+        const COUNTRIES = [
+            ["Afghanistan", "+93"],
+            ["Albania", "+355"],
+            ["Algeria", "+213"],
+            ["Andorra", "+376"],
+            ["Angola", "+244"],
+            ["Antigua and Barbuda", "+1268"],
+            ["Argentina", "+54"],
+            ["Armenia", "+374"],
+            ["Australia", "+61"],
+            ["Austria", "+43"],
+            ["Azerbaijan", "+994"],
+            ["Bahamas", "+1242"],
+            ["Bahrain", "+973"],
+            ["Bangladesh", "+880"],
+            ["Barbados", "+1246"],
+            ["Belarus", "+375"],
+            ["Belgium", "+32"],
+            ["Belize", "+501"],
+            ["Benin", "+229"],
+            ["Bhutan", "+975"],
+            ["Bolivia", "+591"],
+            ["Bosnia and Herzegovina", "+387"],
+            ["Botswana", "+267"],
+            ["Brazil", "+55"],
+            ["Brunei", "+673"],
+            ["Bulgaria", "+359"],
+            ["Burkina Faso", "+226"],
+            ["Burundi", "+257"],
+            ["Cabo Verde", "+238"],
+            ["Cambodia", "+855"],
+            ["Cameroon", "+237"],
+            ["Canada", "+1"],
+            ["Central African Republic", "+236"],
+            ["Chad", "+235"],
+            ["Chile", "+56"],
+            ["China", "+86"],
+            ["Colombia", "+57"],
+            ["Comoros", "+269"],
+            ["Congo (Republic of the Congo)", "+242"],
+            ["Costa Rica", "+506"],
+            ["Croatia", "+385"],
+            ["Cuba", "+53"],
+            ["Cyprus", "+357"],
+            ["Czechia", "+420"],
+            ["Democratic Republic of the Congo", "+243"],
+            ["Denmark", "+45"],
+            ["Djibouti", "+253"],
+            ["Dominica", "+1767"],
+            ["Dominican Republic", "+1809"],
+            ["Ecuador", "+593"],
+            ["Egypt", "+20"],
+            ["El Salvador", "+503"],
+            ["Equatorial Guinea", "+240"],
+            ["Eritrea", "+291"],
+            ["Estonia", "+372"],
+            ["Eswatini", "+268"],
+            ["Ethiopia", "+251"],
+            ["Fiji", "+679"],
+            ["Finland", "+358"],
+            ["France", "+33"],
+            ["Gabon", "+241"],
+            ["Gambia", "+220"],
+            ["Georgia", "+995"],
+            ["Germany", "+49"],
+            ["Ghana", "+233"],
+            ["Greece", "+30"],
+            ["Grenada", "+1473"],
+            ["Guatemala", "+502"],
+            ["Guinea", "+224"],
+            ["Guinea-Bissau", "+245"],
+            ["Guyana", "+592"],
+            ["Haiti", "+509"],
+            ["Honduras", "+504"],
+            ["Hungary", "+36"],
+            ["Iceland", "+354"],
+            ["India", "+91"],
+            ["Indonesia", "+62"],
+            ["Iran", "+98"],
+            ["Iraq", "+964"],
+            ["Ireland", "+353"],
+            ["Israel", "+972"],
+            ["Italy", "+39"],
+            ["Jamaica", "+1876"],
+            ["Japan", "+81"],
+            ["Jordan", "+962"],
+            ["Kazakhstan", "+7"],
+            ["Kenya", "+254"],
+            ["Kiribati", "+686"],
+            ["Kuwait", "+965"],
+            ["Kyrgyzstan", "+996"],
+            ["Laos", "+856"],
+            ["Latvia", "+371"],
+            ["Lebanon", "+961"],
+            ["Lesotho", "+266"],
+            ["Liberia", "+231"],
+            ["Libya", "+218"],
+            ["Liechtenstein", "+423"],
+            ["Lithuania", "+370"],
+            ["Luxembourg", "+352"],
+            ["Madagascar", "+261"],
+            ["Malawi", "+265"],
+            ["Malaysia", "+60"],
+            ["Maldives", "+960"],
+            ["Mali", "+223"],
+            ["Malta", "+356"],
+            ["Marshall Islands", "+692"],
+            ["Mauritania", "+222"],
+            ["Mauritius", "+230"],
+            ["Mexico", "+52"],
+            ["Micronesia", "+691"],
+            ["Moldova", "+373"],
+            ["Monaco", "+377"],
+            ["Mongolia", "+976"],
+            ["Montenegro", "+382"],
+            ["Morocco", "+212"],
+            ["Mozambique", "+258"],
+            ["Myanmar", "+95"],
+            ["Namibia", "+264"],
+            ["Nauru", "+674"],
+            ["Nepal", "+977"],
+            ["Netherlands", "+31"],
+            ["New Zealand", "+64"],
+            ["Nicaragua", "+505"],
+            ["Niger", "+227"],
+            ["Nigeria", "+234"],
+            ["North Korea", "+850"],
+            ["North Macedonia", "+389"],
+            ["Norway", "+47"],
+            ["Oman", "+968"],
+            ["Pakistan", "+92"],
+            ["Palau", "+680"],
+            ["Palestine", "+970"],
+            ["Panama", "+507"],
+            ["Papua New Guinea", "+675"],
+            ["Paraguay", "+595"],
+            ["Peru", "+51"],
+            ["Philippines", "+63"],
+            ["Poland", "+48"],
+            ["Portugal", "+351"],
+            ["Qatar", "+974"],
+            ["Romania", "+40"],
+            ["Russia", "+7"],
+            ["Rwanda", "+250"],
+            ["Saint Kitts and Nevis", "+1869"],
+            ["Saint Lucia", "+1758"],
+            ["Saint Vincent and the Grenadines", "+1784"],
+            ["Samoa", "+685"],
+            ["San Marino", "+378"],
+            ["Sao Tome and Principe", "+239"],
+            ["Saudi Arabia", "+966"],
+            ["Senegal", "+221"],
+            ["Serbia", "+381"],
+            ["Seychelles", "+248"],
+            ["Sierra Leone", "+232"],
+            ["Singapore", "+65"],
+            ["Slovakia", "+421"],
+            ["Slovenia", "+386"],
+            ["Solomon Islands", "+677"],
+            ["Somalia", "+252"],
+            ["South Africa", "+27"],
+            ["South Korea", "+82"],
+            ["South Sudan", "+211"],
+            ["Spain", "+34"],
+            ["Sri Lanka", "+94"],
+            ["Sudan", "+249"],
+            ["Suriname", "+597"],
+            ["Sweden", "+46"],
+            ["Switzerland", "+41"],
+            ["Syria", "+963"],
+            ["Tajikistan", "+992"],
+            ["Tanzania", "+255"],
+            ["Thailand", "+66"],
+            ["Timor-Leste", "+670"],
+            ["Togo", "+228"],
+            ["Tonga", "+676"],
+            ["Trinidad and Tobago", "+1868"],
+            ["Tunisia", "+216"],
+            ["Turkey", "+90"],
+            ["Turkmenistan", "+993"],
+            ["Tuvalu", "+688"],
+            ["Uganda", "+256"],
+            ["Ukraine", "+380"],
+            ["United Arab Emirates", "+971"],
+            ["United Kingdom", "+44"],
+            ["United States", "+1"],
+            ["Uruguay", "+598"],
+            ["Uzbekistan", "+998"],
+            ["Vanuatu", "+678"],
+            ["Vatican City", "+379"],
+            ["Venezuela", "+58"],
+            ["Vietnam", "+84"],
+            ["Yemen", "+967"],
+            ["Zambia", "+260"],
+            ["Zimbabwe", "+263"],
+            ["Other", "+"]
+        ];
+
+        function populateCountries() {
+            const select = document.getElementById('regCountry');
+            COUNTRIES.forEach(([name]) => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                opt.textContent = name;
+                select.appendChild(opt);
+            });
+            select.value = 'Kenya';
+            updateDialCode();
+        }
+
+        function getDialCode(countryName) {
+            const found = COUNTRIES.find(c => c[0] === countryName);
+            return found ? found[1] : '+';
+        }
+
+        function updateDialCode() {
+            const country = document.getElementById('regCountry').value;
+            document.getElementById('dialCode').textContent = getDialCode(country);
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerText = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 2600);
+        }
+
+        function switchAuthTab(tab) {
+            const isLogin = tab === 'login';
+            document.getElementById('loginView').classList.toggle('hidden', !isLogin);
+            document.getElementById('registerView').classList.toggle('hidden', isLogin);
+            document.getElementById('tabLogin').classList.toggle('active', isLogin);
+            document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            populateCountries();
+            const savedPhone = localStorage.getItem('betrush_remembered_phone');
+            if (savedPhone) {
+                document.getElementById('loginPhone').value = savedPhone;
+            }
+        });
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('regName').value.trim();
+            const country = document.getElementById('regCountry').value;
+            const dialCode = document.getElementById('dialCode').textContent.trim();
+            const phoneNumber = document.getElementById('regPhone').value.replace(/\D/g, '');
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+            if (!country) {
+                showToast('Please select your country');
+                return;
+            }
+
+            if (phoneNumber.length < 7 || phoneNumber.length > 10) {
+                showToast('Phone number must be between 7 and 10 digits');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match');
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        fullName,
+                        country,
+                        dialCode,
+                        phoneNumber,
+                        password
+                    })
+                });
+                const data = await res.json();
+
+                if (!data.success) {
+                    showToast(data.message);
+                    return;
+                }
+
+                localStorage.setItem('betrush_user', JSON.stringify(data.user));
+                localStorage.setItem('betrush_session', data.user.phoneNumber);
+                localStorage.setItem('betrush_remembered_phone', phoneNumber);
+
+                showToast('Account Created! Redirecting...');
+                setTimeout(() => {
+                    window.location.href = 'dashboard/index.html';
+                }, 900);
+            } catch (err) {
+                showToast('Server connection error');
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const phoneNumber = document.getElementById('loginPhone').value.replace(/\D/g, '');
+            const password = document.getElementById('loginPassword').value;
+            const remember = document.getElementById('remember').checked;
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        phoneNumber,
+                        password
+                    })
+                });
+                const data = await res.json();
+
+                if (!data.success) {
+                    showToast(data.message);
+                    return;
+                }
+
+                if (data.isAdmin) {
+                    localStorage.setItem('crashgame_admin_id', data.adminId);
+                    showToast('Admin Login Successful!');
+                    setTimeout(() => {
+                        window.location.href = 'admin/index.html';
+                    }, 800);
+                    return;
+                }
+
+                if (remember) {
+                    localStorage.setItem('betrush_remembered_phone', phoneNumber);
+                } else {
+                    localStorage.removeItem('betrush_remembered_phone');
+                }
+
+                localStorage.setItem('betrush_user', JSON.stringify(data.user));
+                localStorage.setItem('betrush_session', data.user.phoneNumber);
+
+                showToast('Login Successful!');
+                setTimeout(() => {
+                    window.location.href = 'dashboard/index.html';
+                }, 800);
+            } catch (err) {
+                showToast('Server connection error');
+            }
+        }
+    </script>
+</body>
+
+</html>

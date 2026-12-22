@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviator AI Launcher — 5 Betting Platforms</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Orbitron for futuristic AI typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        ai: ['Orbitron', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Ambient radial background glow */
+        
+        body {
+            background-color: #090D16;
+            background-image: radial-gradient(circle at 20% 15%, rgba(250, 204, 21, 0.06) 0%, transparent 45%), radial-gradient(circle at 80% 20%, rgba(2, 132, 199, 0.08) 0%, transparent 45%), radial-gradient(circle at 20% 80%, rgba(22, 163, 74, 0.07) 0%, transparent 45%), radial-gradient(circle at 80% 85%, rgba(168, 85, 247, 0.08) 0%, transparent 45%);
+        }
+        /* Futuristic AI title glow */
+        
+        .ai-title-glow {
+            text-shadow: 0 0 24px rgba(56, 189, 248, 0.35), 0 0 48px rgba(16, 185, 129, 0.2);
+        }
+        /* Glassmorphic button card styling & tactile motion */
+        
+        .platform-btn {
+            position: relative;
+            overflow: hidden;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(51, 65, 85, 0.65);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+        
+        .platform-btn:hover {
+            transform: translateY(-6px);
+            background: rgba(20, 30, 52, 0.88);
+            border-color: var(--brand-color);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 28px -4px var(--brand-glow);
+        }
+        
+        .platform-btn:active {
+            transform: scale(0.97);
+        }
+        /* Click ripple animation */
+        
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-effect 0.6s linear;
+            background-color: rgba(255, 255, 255, 0.22);
+            pointer-events: none;
+        }
+        
+        @keyframes ripple-effect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        /* Artificial Intelligence Preloader Animations */
+        
+        @keyframes node-pulse {
+            0%,
+            100% {
+                opacity: 0.45;
+                filter: drop-shadow(0 0 2px #38bdf8);
+            }
+            50% {
+                opacity: 1;
+                filter: drop-shadow(0 0 10px #38bdf8) drop-shadow(0 0 18px #a855f7);
+            }
+        }
+        
+        @keyframes trace-flow {
+            0% {
+                stroke-dashoffset: 180;
+            }
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+        
+        .ai-circuit-trace {
+            stroke-dasharray: 180;
+            animation: trace-flow 1.4s ease-out forwards;
+        }
+        
+        .ai-circuit-node {
+            animation: node-pulse 1.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen w-full overflow-x-hidden overflow-y-auto flex flex-col items-center justify-start py-6 px-4 sm:py-10 sm:px-6 text-white font-sans antialiased selection:bg-slate-700">
+
+    <!-- Futuristic AI Header -->
+    <header class="w-full max-w-6xl flex flex-col items-center text-center mb-6 sm:mb-9 shrink-0">
+        <!-- Glowing AI Status Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900/90 border border-cyan-400/40 shadow-[0_0_20px_rgba(34,211,238,0.28)] mb-2.5">
+            <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+            </span>
+            <span class="text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-cyan-300">
+                ROBOT AI ENGINE • 5 PLATFORMS
+            </span>
+        </div>
+
+        <!-- Main Title -->
+        <h1 class="ai-title-glow text-lg sm:text-2xl md:text-3xl font-extrabold tracking-wider uppercase bg-gradient-to-r from-cyan-300 via-white to-emerald-300 bg-clip-text text-transparent leading-tight px-2">
+            THIS TRADES AVIATOR GAMES IS RUN BY ROBOT AI
+        </h1>
+
+        <!-- Personalized Welcome Message (name captured from registration) -->
+        <div id="welcome-banner" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/80 border border-emerald-400/40 shadow-[0_0_18px_rgba(52,211,153,0.25)]">
+            <span class="text-sm sm:text-base font-extrabold text-emerald-300">
+                👤 Welcome, <span id="welcome-name">Player</span>!
+            </span>
+        </div>
+    </header>
+
+    <!-- 5 Interactive Platform Buttons in a Responsive Centered Grid -->
+    <main id="dashboard-grid" class="w-full max-w-6xl grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5 pb-8">
+        <!-- Buttons injected cleanly via JS -->
+    </main>
+
+    <!-- Full-Screen Artificial Intelligence Preloader Overlay -->
+    <div id="ai-preloader" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-[#0d1326] px-6 text-center transition-opacity duration-300 opacity-0">
+        <!-- Custom SVG matching the Artificial Intelligence Circuit-Brain Head Graphic -->
+        <div class="w-full max-w-[300px] sm:max-w-[340px] flex flex-col items-center select-none">
+            <svg viewBox="0 0 320 265" class="w-full h-auto overflow-visible" aria-label="Artificial Intelligence Circuit Brain">
+                <defs>
+                    <!-- Purple (#a855f7) to Cyan (#38bdf8) Gradient -->
+                    <linearGradient id="aiHeadGrad" x1="15%" y1="85%" x2="85%" y2="15%">
+                        <stop offset="0%" stop-color="#a855f7" />
+                        <stop offset="50%" stop-color="#818cf8" />
+                        <stop offset="100%" stop-color="#38bdf8" />
+                    </linearGradient>
+                    <linearGradient id="aiTraceGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                        <stop offset="0%" stop-color="#818cf8" />
+                        <stop offset="100%" stop-color="#38bdf8" />
+                    </linearGradient>
+                </defs>
+
+                <!-- Left-facing human head silhouette & brow curve -->
+                <path
+                    d="M 192 24
+                       C 145 8, 96 32, 92 78
+                       C 90 95, 84 106, 73 119
+                       C 69 124, 72 130, 81 131
+                       C 82 136, 79 140, 84 143
+                       C 81 147, 83 151, 87 153
+                       C 86 164, 93 170, 108 170
+                       C 118 170, 124 176, 124 191
+                       C 124 196, 130 197, 134 191
+                       C 144 174, 152 156, 148 134
+                       C 144 114, 122 103, 120 79
+                       C 118 52, 146 27, 189 33
+                       C 194 34, 196 26, 192 24 Z"
+                    fill="url(#aiHeadGrad)"
+                />
+
+                <!-- 6 Horizontal Glowing Cyan Circuit Traces + Hollow Circular Nodes -->
+                <g stroke="url(#aiTraceGrad)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                    <!-- Trace 1 (Top) -->
+                    <path class="ai-circuit-trace" d="M 164 40 L 182 40 L 195 52 L 213 52" />
+                    <circle class="ai-circuit-node" style="animation-delay: 0.05s" cx="157" cy="40" r="6.5" fill="#0d1326" stroke="#818cf8" stroke-width="4.5" />
+                    <circle class="ai-circuit-node" style="animation-delay: 0.25s" cx="220" cy="52" r="6.5" fill="#0d1326" stroke="#38bdf8" stroke-width="4.5" />
+
+                    <!-- Trace 2 -->
+                    <path class="ai-circuit-trace" d="M 134 57 L 175 57 L 190 72 L 241 72" />
+                    <circle class="ai-circuit-node" style="animation-delay: 0.35s" cx="248" cy="72" r="6.5" fill="#0d1326" stroke="#38bdf8" stroke-width="4.5" />
+
+                    <!-- Trace 3 -->
+                    <path class="ai-circuit-trace" d="M 132 74 L 168 74 L 184 91 L 225 91" />
+                    <circle class="ai-circuit-node" style="animation-delay: 0.45s" cx="232" cy="91" r="6.5" fill="#0d1326" stroke="#38bdf8" stroke-width="4.5" />
+
+                    <!-- Trace 4 (Longest Middle-Lower) -->
+                    <path class="ai-circuit-trace" d="M 149 91 L 164 91 L 181 110 L 253 110" />
+                    <circle class="ai-circuit-node" style="animation-delay: 0.15s" cx="142" cy="91" r="6.5" fill="#0d1326" stroke="#818cf8" stroke-width="4.5" />
+                    <circle class="ai-circuit-node" style="animation-delay: 0.55s" cx="260" cy="110" r="6.5" fill="#0d1326" stroke="#38bdf8" stroke-width="4.5" />
+
+                    <!-- Trace 5 -->
+                    <path class="ai-circuit-trace" d="M 157 109 L 176 129 L 233 129" />
+                    <circle class="ai-circuit-node" style="animation-delay: 0.65s" cx="240" cy="129" r="6.5" fill="#0d1326" stroke="#38bdf8" stroke-width="4.5" />
+
+                    <!-- Trace 6 (Bottom) -->
+                    <path class="ai-circuit-trace" d="M 162 128 L 179 147 L 213 147" />
+                    <circle class="ai-circuit-node" style="animation-delay: 0.75s" cx="220" cy="147" r="6.5" fill="#0d1326" stroke="#38bdf8" stroke-width="4.5" />
+                </g>
+
+                <!-- Clean Geometric Futuristic White Uppercase Typography -->
+                <text x="160" y="205" text-anchor="middle" fill="#FFFFFF" font-family="'Orbitron', sans-serif" font-weight="700" font-size="25" letter-spacing="4.5">
+                    ARTIFICIAL
+                </text>
+                <text x="160" y="236" text-anchor="middle" fill="#FFFFFF" font-family="'Orbitron', sans-serif" font-weight="700" font-size="23.5" letter-spacing="3.5">
+                    INTELLIGENCE
+                </text>
+            </svg>
+        </div>
+
+        <!-- Status Message & Sleek Loading Bar -->
+        <div class="w-full max-w-xs sm:max-w-sm mt-5 flex flex-col items-center gap-3">
+            <p id="preloader-status" class="text-xs sm:text-sm font-bold tracking-[0.16em] uppercase text-cyan-300 animate-pulse">
+                INITIALIZING ROBOT AI...
+            </p>
+
+            <!-- Live Percentage & Countdown Indicator -->
+            <div class="w-full flex items-center justify-between text-[11px] sm:text-xs font-mono font-bold text-cyan-200/90 px-0.5">
+                <span id="preloader-percent">0%</span>
+                <span id="preloader-countdown">6.0s</span>
+            </div>
+
+            <!-- Progress Track -->
+            <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden border border-cyan-500/30 p-0.5">
+                <div id="preloader-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-purple-500 via-indigo-400 to-cyan-400 shadow-[0_0_12px_#38bdf8]"></div>
+            </div>
+
+            <!-- Subtle Cancel / Back Option -->
+            <button id="cancel-redirect-btn" type="button" class="mt-3 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase text-slate-400 hover:text-white bg-slate-900/70 hover:bg-slate-800 border border-slate-700/70 transition-colors cursor-pointer">
+                Cancel
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 0. READ LOGGED-IN USER FROM REGISTRATION
+        // ==========================================
+        function loadUserName() {
+            let userName = null;
+
+            try {
+                const stored = localStorage.getItem('betrush_user');
+                if (stored) {
+                    const user = JSON.parse(stored);
+                    userName = user.fullName || user.name || user.username || null;
+                }
+            } catch (e) {
+                userName = null;
+            }
+
+            // Fallback: derive a label from the session phone if the user object is missing
+            if (!userName) {
+                const session = localStorage.getItem('betrush_session');
+                if (session) userName = `User ${session.slice(-4)}`;
+            }
+
+            document.getElementById('welcome-name').textContent = userName || 'Player';
+        }
+
+        // ==========================================
+        // 1. ALL 5 BETTING PLATFORMS DATA
+        // ==========================================
+        const TARGET_PAGE = 'index2.html';
+
+        const PLATFORMS = [{
+            id: 'betika',
+            name: 'Betika',
+            logo: 'https://upload.wikimedia.org/wikipedia/commons/5/5b/Betika_Yellow.png',
+            url: TARGET_PAGE,
+            accent: '#FACC15',
+            glow: 'rgba(250, 204, 21, 0.32)',
+            badgeBg: 'bg-slate-950'
+        }, {
+            id: 'sportpesa',
+            name: 'SportPesa',
+            logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpMDcuFlBcDDdE-l8aHobCxEhejZoy7V-3Hu5LreWvr6gdQ-SppViRtmI&s=10',
+            url: TARGET_PAGE,
+            accent: '#0284C7',
+            glow: 'rgba(2, 132, 199, 0.35)',
+            badgeBg: 'bg-white'
+        }, {
+            id: 'odibets',
+            name: 'Odibets',
+            logo: 'https://static.legalcdn.org/52/28/60225584ea9e6_1612862852-392x392.png',
+            url: TARGET_PAGE,
+            accent: '#16A34A',
+            glow: 'rgba(22, 163, 74, 0.35)',
+            badgeBg: 'bg-white'
+        }, {
+            id: 'mwos',
+            name: 'MWOS (Zambia)',
+            logo: 'https://www.pindula.co.zw/images/3/30/Mwos_betting.jpg',
+            url: TARGET_PAGE,
+            accent: '#F59E0B',
+            glow: 'rgba(245, 158, 11, 0.35)',
+            badgeBg: 'bg-white'
+        }, {
+            id: 'hollywoodbets',
+            name: 'Hollywoodbets (South Africa)',
+            logo: 'https://cdn.iono.fm/files/p1873/logo_1873_20250908_192738_350.jpeg',
+            url: TARGET_PAGE,
+            accent: '#A855F7',
+            glow: 'rgba(168, 85, 247, 0.35)',
+            badgeBg: 'bg-white'
+        }];
+
+        let redirectTimer = null;
+        let animationFrameId = null;
+        let hideOverlayTimer = null;
+
+        // ==========================================
+        // 2. RENDER & ATTACH DIRECT EVENT LISTENERS
+        // ==========================================
+        function renderButtons() {
+            const grid = document.getElementById('dashboard-grid');
+            grid.innerHTML = '';
+
+            PLATFORMS.forEach(platform => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('aria-label', `Launch ${platform.name}`);
+                btn.style.setProperty('--brand-color', platform.accent);
+                btn.style.setProperty('--brand-glow', platform.glow);
+                btn.className = 'platform-btn group rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center gap-3 sm:gap-4 cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/40 h-[155px] sm:h-[190px] w-full';
+
+                btn.innerHTML = `
+                    <!-- Clean Logo Container Badge -->
+                    <div class="pointer-events-none w-16 h-16 sm:w-20 sm:h-20 rounded-2xl ${platform.badgeBg} p-2 sm:p-2.5 flex items-center justify-center shadow-lg border border-slate-700/50 transition-transform duration-300 group-hover:scale-105 overflow-hidden">
+                        <img
+                            src="${platform.logo}"
+                            alt="${platform.name} Logo"
+                            class="w-full h-full object-contain rounded-lg"
+                            onerror="this.onerror=null; this.src='https://placehold.co/160x160/0f172a/ffffff?text=${encodeURIComponent(platform.name)}';"
+                        >
+                    </div>
+
+                    <!-- Platform Name -->
+                    <span class="pointer-events-none text-base sm:text-xl font-extrabold tracking-tight text-slate-100 group-hover:text-white transition-colors text-center leading-tight">
+                        ${platform.name}
+                    </span>
+                `;
+
+                // Direct click & pointer listeners
+                btn.addEventListener('pointerdown', (event) => createRipple(event, btn));
+                btn.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    startPlatformRedirect(platform.name, TARGET_PAGE);
+                });
+
+                grid.appendChild(btn);
+            });
+        }
+
+        // ==========================================
+        // 3. 6-SECOND PRELOADER & REDIRECT HANDLER
+        // ==========================================
+        function clearActiveTimers() {
+            if (redirectTimer) {
+                clearTimeout(redirectTimer);
+                redirectTimer = null;
+            }
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+                animationFrameId = null;
+            }
+            if (hideOverlayTimer) {
+                clearTimeout(hideOverlayTimer);
+                hideOverlayTimer = null;
+            }
+        }
+
+        function startPlatformRedirect(platformName, targetPage) {
+            clearActiveTimers();
+
+            const preloader = document.getElementById('ai-preloader');
+            const statusText = document.getElementById('preloader-status');
+            const progressBar = document.getElementById('preloader-bar');
+            const percentText = document.getElementById('preloader-percent');
+            const countdownText = document.getElementById('preloader-countdown');
+
+            // Reset progress bar & labels
+            statusText.textContent = `INITIALIZING ROBOT AI FOR ${platformName.toUpperCase()}...`;
+            progressBar.style.width = '0%';
+            percentText.textContent = '0%';
+            countdownText.textContent = '6.0s';
+
+            // Immediately reveal the Artificial Intelligence preloader overlay
+            preloader.classList.remove('hidden');
+            preloader.classList.add('flex');
+            void preloader.offsetWidth;
+            preloader.classList.remove('opacity-0');
+            preloader.classList.add('opacity-100');
+
+            // Smooth 60fps 6-second (6000ms) progress bar animation
+            const duration = 6000;
+            const startTime = performance.now();
+
+            function updateProgress(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const pct = Math.round(progress * 100);
+                const remainingSec = Math.max(0, (duration - elapsed) / 1000).toFixed(1);
+
+                progressBar.style.width = `${progress * 100}%`;
+                percentText.textContent = `${pct}%`;
+                countdownText.textContent = `${remainingSec}s`;
+
+                if (progress < 1) {
+                    animationFrameId = requestAnimationFrame(updateProgress);
+                } else {
+                    statusText.textContent = `LAUNCHING ${platformName.toUpperCase()}...`;
+                }
+            }
+
+            animationFrameId = requestAnimationFrame(updateProgress);
+
+            // Redirect after 6 seconds to index2.html
+            redirectTimer = setTimeout(() => {
+                try {
+                    window.location.href = targetPage;
+                } catch (err) {
+                    statusText.textContent = `READY: ${targetPage}`;
+                }
+            }, duration);
+        }
+
+        function cancelRedirect() {
+            clearActiveTimers();
+
+            const preloader = document.getElementById('ai-preloader');
+            const progressBar = document.getElementById('preloader-bar');
+            const percentText = document.getElementById('preloader-percent');
+            const countdownText = document.getElementById('preloader-countdown');
+
+            preloader.classList.remove('opacity-100');
+            preloader.classList.add('opacity-0');
+
+            hideOverlayTimer = setTimeout(() => {
+                preloader.classList.add('hidden');
+                preloader.classList.remove('flex');
+                progressBar.style.width = '0%';
+                percentText.textContent = '0%';
+                countdownText.textContent = '6.0s';
+            }, 250);
+        }
+
+        // ==========================================
+        // 4. TACTILE RIPPLE FEEDBACK ON TAP/CLICK
+        // ==========================================
+        function createRipple(event, button) {
+            const rect = button.getBoundingClientRect();
+            const diameter = Math.max(rect.width, rect.height);
+            const radius = diameter / 2;
+
+            const circle = document.createElement('span');
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - rect.left - radius}px`;
+            circle.style.top = `${event.clientY - rect.top - radius}px`;
+            circle.classList.add('ripple');
+
+            const existingRipple = button.querySelector('.ripple');
+            if (existingRipple) {
+                existingRipple.remove();
+            }
+
+            button.appendChild(circle);
+            setTimeout(() => circle.remove(), 600);
+        }
+
+        // Initialize welcome name, buttons & cancel listener
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUserName();
+            renderButtons();
+            document.getElementById('cancel-redirect-btn').addEventListener('click', cancelRedirect);
+        });
+    </script>
+</body>
+
+</html>

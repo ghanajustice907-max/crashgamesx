@@ -1,0 +1,7 @@
+{"fullName":"Deriv Support","phoneNumber":"884343443","country":"Iraq","dialCode":"+964","password":"12345678","role":"user","kycStatus":"PENDING","wallet":{"realBalance":0,"demoBalance":10000},"createdAt":{"$$date":1797271254439},"_id":"47d9ddoR63oPXNT9"}
+{"fullName":"MAGY GELLY","phoneNumber":"884343441","country":"Indonesia","dialCode":"+62","password":"12345678","role":"user","kycStatus":"PENDING","wallet":{"realBalance":0,"demoBalance":10000},"createdAt":{"$$date":1797328936762},"_id":"5IH3dtXugzaUdJKh"}
+{"fullName":"QUENCHER MARK","phoneNumber":"710506510","country":"South Africa","dialCode":"+27","password":"123456","role":"user","kycStatus":"VERIFIED","wallet":{"realBalance":3,"demoBalance":10000},"createdAt":{"$$date":1797896363729},"_id":"IgTjsy4hgxBlnu7u"}
+{"fullName":"Deriv Support","phoneNumber":"712345678","country":"Japan","dialCode":"+81","password":"12345678","role":"user","kycStatus":"PENDING","wallet":{"realBalance":0,"demoBalance":10000},"createdAt":{"$$date":1797271226970},"_id":"QBXZTyAk2EpOGAsk"}
+{"fullName":"Deriv Support","phoneNumber":"712346543","country":"Luxembourg","dialCode":"+352","password":"12345678","role":"user","kycStatus":"PENDING","wallet":{"realBalance":0,"demoBalance":10000},"createdAt":{"$$date":1797329275805},"_id":"RwdfRXe64EktJIxJ"}
+{"$$indexCreated":{"fieldName":"phoneNumber","unique":true,"sparse":false}}
+{"$$indexCreated":{"fieldName":"phoneNumber","unique":true}}
