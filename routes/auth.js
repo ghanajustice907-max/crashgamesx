@@ -1,17 +1,22 @@
 const express = require('express');
 const router = express.Router();
 const Datastore = require('@seald-io/nedb');
+const fs = require('fs');
 const path = require('path');
 const userDb = require('../models/user');
 
+// Ensure NeDB storage directory exists before creating datastores
+const dbDir = path.join(__dirname, '..', 'database');
+fs.mkdirSync(dbDir, { recursive: true });
+
 // Dedicated NeDB collections for transactions and support chats
 const txDb = new Datastore({
-    filename: path.join(__dirname, '..', 'database', 'transactions.db'),
+    filename: path.join(dbDir, 'transactions.db'),
     autoload: true
 });
 
 const chatDb = new Datastore({
-    filename: path.join(__dirname, '..', 'database', 'chats.db'),
+    filename: path.join(dbDir, 'chats.db'),
     autoload: true
 });
 
@@ -81,9 +86,9 @@ function createDepositTransaction({
     const localPhone = toLocalPhone(phoneNumber);
     const darajaPhone = toDarajaPhone(phoneNumber);
 
-    const query = userId ?
-        { _id: userId } :
-        { phoneNumber: { $in: [localPhone, normalizePhone(localPhone), '0' + normalizePhone(localPhone), '+' + normalizePhone(localPhone)] } };
+    const query = userId
+        ? { _id: userId }
+        : { phoneNumber: { $in: [localPhone, normalizePhone(localPhone), '0' + normalizePhone(localPhone), '+' + normalizePhone(localPhone)] } };
 
     userDb.findOne(query, (err, matchedUser) => {
         const record = {
@@ -144,9 +149,9 @@ function completeDepositTransaction({
         const cleanDigits = normalizePhone(targetPhone);
         const variants = cleanDigits ? [cleanDigits, '0' + cleanDigits, '+' + cleanDigits] : [];
 
-        const userQuery = existingTx && existingTx.userId ?
-            { _id: existingTx.userId } :
-            (variants.length ? { phoneNumber: { $in: variants } } : null);
+        const userQuery = existingTx && existingTx.userId
+            ? { _id: existingTx.userId }
+            : (variants.length ? { phoneNumber: { $in: variants } } : null);
 
         const creditUserAndFinish = (user) => {
             const finishTx = (txDoc) => {
@@ -180,7 +185,7 @@ function completeDepositTransaction({
                         updatedAt: new Date().toISOString()
                     };
                     txDb.update({ _id: existingTx._id }, { $set: updatedFields }, {}, () => {
-                        finishTx({...existingTx, ...updatedFields });
+                        finishTx({ ...existingTx, ...updatedFields });
                     });
                 } else {
                     const newTx = {
@@ -235,7 +240,7 @@ function failDepositTransaction({
             updatedAt: new Date().toISOString()
         };
         txDb.update({ _id: tx._id }, { $set: updated }, {}, () => {
-            if (typeof callback === 'function') callback(null, {...tx, ...updated });
+            if (typeof callback === 'function') callback(null, { ...tx, ...updated });
         });
     });
 }
@@ -262,12 +267,12 @@ router.post('/api/auth/register', (req, res) => {
             return res.status(400).json({ success: false, message: 'Phone number already registered.' });
         }
 
-        const cleanCountry = (country && typeof country === 'string' && country.trim()) ?
-            country.trim() :
-            'Unknown';
-        const cleanDialCode = (dialCode && typeof dialCode === 'string' && dialCode.trim() && dialCode.trim() !== '+--') ?
-            dialCode.trim() :
-            '';
+        const cleanCountry = (country && typeof country === 'string' && country.trim())
+            ? country.trim()
+            : 'Unknown';
+        const cleanDialCode = (dialCode && typeof dialCode === 'string' && dialCode.trim() && dialCode.trim() !== '+--')
+            ? dialCode.trim()
+            : '';
 
         const newUser = {
             fullName: fullName.trim(),
@@ -409,9 +414,9 @@ router.post('/api/admin/fund-wallet', requireAdmin, (req, res) => {
 
         const wallet = ensureUserWallet(user);
         const current = Number(wallet[walletType] || 0);
-        const updatedBalance = action === 'add' ?
-            Number((current + numAmount).toFixed(2)) :
-            Number(Math.max(0, current - numAmount).toFixed(2));
+        const updatedBalance = action === 'add'
+            ? Number((current + numAmount).toFixed(2))
+            : Number(Math.max(0, current - numAmount).toFixed(2));
 
         const updatedWallet = {
             realBalance: wallet.realBalance,
@@ -421,7 +426,7 @@ router.post('/api/admin/fund-wallet', requireAdmin, (req, res) => {
 
         userDb.update({ _id: userId }, { $set: { wallet: updatedWallet } }, {}, (uErr) => {
             if (uErr) return res.status(500).json({ success: false, message: 'Update failed' });
-            res.json({ success: true, message: 'Wallet updated successfully!', user: sanitizeUser({...user, wallet: updatedWallet }) });
+            res.json({ success: true, message: 'Wallet updated successfully!', user: sanitizeUser({ ...user, wallet: updatedWallet }) });
         });
     });
 });
@@ -510,10 +515,10 @@ router.post('/api/auth/wallet-update', (req, res) => {
             return res.status(400).json({ success: false, message: 'Invalid mode' });
         }
 
-        const updatedWallet = {...wallet, [walletType]: nextVal };
+        const updatedWallet = { ...wallet, [walletType]: nextVal };
         userDb.update({ _id: userId }, { $set: { wallet: updatedWallet } }, {}, (uErr) => {
             if (uErr) return res.status(500).json({ success: false, message: 'Update failed' });
-            res.json({ success: true, user: sanitizeUser({...user, wallet: updatedWallet }) });
+            res.json({ success: true, user: sanitizeUser({ ...user, wallet: updatedWallet }) });
         });
     });
 });
