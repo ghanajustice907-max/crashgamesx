@@ -5,8 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const userDb = require('../models/user');
 
-// Ensure NeDB storage directory exists before creating datastores
-const dbDir = path.join(__dirname, '..', 'database');
+// Use the same DB_DIR as models/user.js so all NeDB files live together
+const dbDir = process.env.DB_DIR || '/tmp/crashgamesx-db';
 fs.mkdirSync(dbDir, { recursive: true });
 
 // Dedicated NeDB collections for transactions and support chats
@@ -247,7 +247,6 @@ function failDepositTransaction({
 
 // ================= AUTH ROUTES (USER) =================
 
-// Register User (captures fullName, country, dialCode, phoneNumber, password)
 router.post('/api/auth/register', (req, res) => {
     const { fullName, phoneNumber, country, dialCode, password } = req.body;
     const cleanPhone = normalizePhone(phoneNumber);
@@ -298,7 +297,6 @@ router.post('/api/auth/register', (req, res) => {
     });
 });
 
-// Login (supports both phone+password and email+password for admin)
 router.post('/api/auth/login', (req, res) => {
     const { phoneNumber, email, password } = req.body;
     const cleanPhone = normalizePhone(phoneNumber);
@@ -326,7 +324,6 @@ router.post('/api/auth/login', (req, res) => {
     });
 });
 
-// Get Live User Profile & Wallet State
 router.get('/api/auth/user/:userId', (req, res) => {
     userDb.findOne({ _id: req.params.userId }, (err, user) => {
         if (err || !user) {
