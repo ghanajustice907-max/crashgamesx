@@ -1,6 +1,11 @@
-const Datastore = require('@seald-io/nedb');
+const fs = require('fs');
 const path = require('path');
-const dbPath = path.join(__dirname, '..', 'database', 'users.db');
+const Datastore = require('@seald-io/nedb');
+
+const dbDir = path.join(__dirname, '..', 'database');
+fs.mkdirSync(dbDir, { recursive: true });
+
+const dbPath = path.join(dbDir, 'users.db');
 
 const db = new Datastore({ filename: dbPath, autoload: true });
 
